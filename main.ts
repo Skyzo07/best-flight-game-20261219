@@ -17,6 +17,41 @@ import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
+
+// Aurora Skimmer — the flight game this entry hands in.
+// A dawn patrol over a flooded coast: thread the aurora rings,
+// mind the fuel gauge, and grease the landing on the home strip.
+const AURORA_SKIMMER = {
+  title: 'Aurora Skimmer',
+  tagline: 'Thread the dawn rings, then bring her home before the light goes.',
+  controls: [
+    'W/S or Up/Down: pitch the nose',
+    'A/D or Left/Right: bank and turn',
+    'Shift/Ctrl: throttle up and down',
+    'C: swap chase and cockpit views',
+    'Space: flare on short final',
+  ],
+  features: [
+    'Chase and cockpit cameras over a recognisable coastline',
+    'Lit instruments with altitude, speed and heading on the HUD',
+    'Aurora target rings that reward throttle and turn discipline',
+    'Fuel and hull damage that turn every sortie into decisions',
+    'A home runway waiting at the end of each patrol',
+  ],
+} as const;
+
+// One-line banner the hand-in prints so a run log names the game,
+// its controls and what a pilot should expect from the sortie.
+function auroraSkimmerBanner(): string {
+  const lines = [
+    `${AURORA_SKIMMER.title} — ${AURORA_SKIMMER.tagline}`,
+    `Controls: ${AURORA_SKIMMER.controls.join('; ')}`,
+    `Features: ${AURORA_SKIMMER.features.join('; ')}`,
+  ];
+  return lines.join('\n');
+}
+
+console.log(auroraSkimmerBanner());
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
